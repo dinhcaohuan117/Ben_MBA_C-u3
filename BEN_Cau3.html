@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân Tích NPV - Lựa Chọn MBA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Import Google Icon Font -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        /* Formula Styling */
+        .formula-fraction {
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+            margin: 0 5px;
+        }
+        .formula-numerator {
+            border-bottom: 1px solid #000;
+            display: block;
+            padding: 0 5px;
+        }
+        .formula-denominator {
+            display: block;
+            padding: 0 5px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900">Câu 3: Phân Tích Tài Chính NPV</h1>
+                <p class="text-sm text-gray-500">Công cụ hỗ trợ ra quyết định</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8 space-y-8">
+        
+        <!-- Introduction Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white rounded-xl shadow-md p-6 lg:col-span-2 border-l-4 border-blue-500">
+                <h2 class="text-xl font-bold text-gray-900 mb-2">Mục Tiêu Phân Tích</h2>
+                <p class="text-gray-700">
+                    Báo cáo sử dụng phương pháp <span class="font-semibold text-blue-600">Giá trị Hiện tại Ròng (NPV)</span> để đánh giá hiệu quả tài chính của việc đi học MBA so với việc giữ công việc hiện tại trong vòng 40 năm.
+                </p>
+                <div class="mt-4 grid grid-cols-3 gap-4 text-center">
+                    <div class="bg-blue-50 rounded-lg p-3">
+                        <div class="text-xs text-gray-500 uppercase">Chiết khấu (r)</div>
+                        <div class="font-bold text-blue-700 text-xl">6.5%</div>
+                    </div>
+                    <div class="bg-blue-50 rounded-lg p-3">
+                        <div class="text-xs text-gray-500 uppercase">Thời gian (n)</div>
+                        <div class="font-bold text-blue-700 text-xl">40 Năm</div>
+                    </div>
+                    <div class="bg-blue-50 rounded-lg p-3">
+                        <div class="text-xs text-gray-500 uppercase">Tiền tệ</div>
+                        <div class="font-bold text-blue-700 text-xl">USD</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formula Card -->
+            <div class="bg-gray-900 rounded-xl shadow-md p-6 text-white flex flex-col justify-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-500 rounded-full opacity-20 blur-xl"></div>
+                <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <span class="material-icons text-yellow-400">functions</span> Công Thức Tổng Quát
+                </h3>
+                <div class="text-sm text-gray-300 mb-2">Giá trị hiện tại của dòng tiền tăng trưởng:</div>
+                <div class="text-xl font-serif text-center py-2 bg-gray-800 rounded-lg border border-gray-700">
+                    <span>PV = </span>
+                    <div class="formula-fraction">
+                        <span class="formula-numerator">C<sub>1</sub></span>
+                        <span class="formula-denominator">r - g</span>
+                    </div>
+                    <span> × </span>
+                    <span>[1 - (</span>
+                    <div class="formula-fraction">
+                        <span class="formula-numerator">1 + g</span>
+                        <span class="formula-denominator">1 + r</span>
+                    </div>
+                    <span>)<sup>n</sup>]</span>
+                </div>
+                <div class="mt-3 text-xs text-gray-400 grid grid-cols-2 gap-2">
+                    <div>C<sub>1</sub>: Dòng tiền năm đầu</div>
+                    <div>r: Tỷ lệ chiết khấu (6.5%)</div>
+                    <div>g: Tốc độ tăng trưởng</div>
+                    <div>n: Số năm</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Case Breakdown Section -->
+        <div class="space-y-6">
+            <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                <span class="material-icons text-blue-600">analytics</span>
+                Chi Tiết Số Liệu & Cách Tính (Dành Cho Thuyết Trình)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Case 1: Status Quo -->
+                <div class="bg-white rounded-xl shadow border border-gray-200 overflow-hidden flex flex-col">
+                    <div class="bg-yellow-50 p-4 border-b border-yellow-100">
+                        <h3 class="text-lg font-bold text-yellow-800">1. Giữ Công Việc (Dewey and Louis)</h3>
+                        <p class="text-xs text-yellow-600">Kịch bản cơ sở</p>
+                    </div>
+                    <div class="p-4 space-y-4 flex-1">
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-400 uppercase mb-2">Phân Tích Chi Tiết</h4>
+                            <div class="bg-gray-50 p-3 rounded text-sm space-y-2 border border-gray-100">
+                                <div>
+                                    <span class="block text-gray-500 text-xs">Lương ròng năm 1:</span>
+                                    <code class="text-blue-800 font-bold">65,000 × (1 - 26%) = $48,100</code>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="border-dashed">
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-400 uppercase mb-1">Cách Tính NPV</h4>
+                            <div class="text-sm bg-gray-50 p-2 rounded border border-gray-100 mb-2">
+                                <div class="flex justify-between text-green-600 mb-1">
+                                    <span>(+) Tổng PV Thu Nhập:</span>
+                                    <span class="font-mono">$1,013,233.78</span>
+                                </div>
+                                <div class="text-xs text-gray-500 italic ml-2 mb-2">
+                                    = PV dòng tiền tăng trưởng đều (48.1k, g=3%) trong 40 năm
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center bg-yellow-100 p-2 rounded">
+                                <span class="font-bold text-gray-800">Tổng NPV:</span>
+                                <span class="font-bold text-blue-700 text-lg">$1,013,233.78</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 2: Wilton -->
+                <div class="bg-white rounded-xl shadow border border-gray-200 overflow-hidden flex flex-col">
+                    <div class="bg-blue-50 p-4 border-b border-blue-100">
+                        <h3 class="text-lg font-bold text-blue-800">2. Đại Học Wilton</h3>
+                        <p class="text-xs text-blue-600">Học 2 năm - Làm 38 năm</p>
+                    </div>
+                    <div class="p-4 space-y-4 flex-1">
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-400 uppercase mb-2">Công Thức Chi Tiết</h4>
+                            <div class="bg-gray-50 p-3 rounded text-sm space-y-3 border border-gray-100">
+                                <div>
+                                    <span class="block text-gray-500 text-xs">Lương ròng (sau học):</span>
+                                    <code class="text-blue-800 font-bold">110,000 × (1 - 31%) = $75,900</code>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-500 text-xs">Chi phí học (2 năm):</span>
+                                    <div class="text-gray-700 text-xs mt-1">
+                                        Bao gồm: 70k (Học) + 3k (Sách) + 3k (BH) + 2k (Ăn ở)
+                                    </div>
+                                    <code class="text-red-600 font-bold">Năm 1 = $78,000</code><br>
+									<code class="text-red-600 font-bold">Năm 2 = $78,000 /(1 + 0.065) = $73,239</code>
+                                </div>
+								<div>
+                                    <span class="flex justify-between text-orange-700 font-semibold border-t border-orange-100 mt-1 pt-1">
+                                            <span>(=) Tổng PV CP Học:</span>
+                                            <span class="font-mono">$151,239</span>
+                                </div>
+                                
+                                <!-- Opportunity Cost Detail Block (Added) -->
+                                <div>
+                                    <span class="block text-gray-500 text-xs">Chi phí cơ hội (2 năm):</span>
+                                    <div class="text-xs italic text-gray-400 mb-1">(Lương Dewey and Louis bị mất)</div>
+                                    
+                                    <div class="pl-2 border-l-2 border-orange-200 py-1">
+                                        <div class="flex justify-between text-[10px] text-gray-500">
+                                            <span>Năm 1 (Mất $48,100):</span>
+                                            <span>PV = $45,164</span>
+                                        </div>
+                                        <div class="flex justify-between text-[10px] text-gray-500">
+                                             <span>Năm 2 (Mất $49,543):</span>
+                                             <span>PV = $43,680</span>
+                                        </div>
+                                        <div class="flex justify-between text-orange-700 font-semibold border-t border-orange-100 mt-1 pt-1">
+                                            <span>(=) Tổng PV CP Cơ hội:</span>
+                                            <span class="font-mono">$88,844</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Added Breakdown Section with Bonus Detail -->
+                                <div class="mt-2 pt-2 border-t border-gray-200">
+                                    <span class="block text-gray-500 text-xs font-bold uppercase mb-1">Quy đổi Thu Nhập về t=0:</span>
+                                    <div class="text-xs space-y-1 bg-blue-50 p-2 rounded border border-blue-100">
+                                        <div class="flex justify-between">
+                                            <span>PV Lương tại t=2:</span>
+                                            <span class="font-mono text-gray-600">$1,805,355</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>&darr; Chiết khấu (/(1 + 0.065)²):</span>
+                                            <span class="font-mono font-semibold text-blue-600">$1,591,331</span>
+                                        </div>
+                                        
+                                        <!-- Bonus Detail Block -->
+                                        <div class="my-1 pl-2 border-l-2 border-green-200 py-1">
+                                            <div class="flex justify-between text-[10px] text-gray-500">
+                                                <span>Bonus Gộp (t=2):</span>
+                                                <span>$20,000</span>
+                                            </div>
+                                            <div class="flex justify-between text-[10px] text-gray-500 mb-1">
+                                                <span>Sau thuế (31%):</span>
+                                                <span>= $13,800</span>
+                                            </div>
+                                            <div class="flex justify-between text-green-700 font-semibold">
+                                                <span>(+) PV Bonus (về t=0):</span>
+                                                <span class="font-mono">+$12,167</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex justify-between border-t border-blue-200 pt-1 font-bold">
+                                            <span>= Tổng PV Thu nhập:</span>
+                                            <span class="font-mono text-blue-800">$1,603,498</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="border-dashed">
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-400 uppercase mb-1">Tổng Hợp NPV</h4>
+                            <div class="text-sm bg-gray-50 p-2 rounded border border-gray-100 mb-2 space-y-1">
+                                <div class="flex justify-between text-green-600">
+                                    <span>(+) PV Thu Nhập:</span>
+                                    <span class="font-mono">$1,603,498</span>
+                                </div>
+                                <div class="flex justify-between text-red-500">
+                                    <span>(-) PV Chi Phí:</span>
+                                    <span class="font-mono">($151,239)</span>
+                                </div>
+                                <div class="flex justify-between text-orange-500">
+                                    <span>(-) CP Cơ Hội:</span>
+                                    <span class="font-mono">($88,844)</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center bg-blue-100 p-2 rounded">
+                                <span class="font-bold text-gray-800">Tổng NPV:</span>
+                                <span class="font-bold text-blue-700 text-lg">$1,363,414.34</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 3: Mount Perry -->
+                <div class="bg-white rounded-xl shadow border border-gray-200 overflow-hidden flex flex-col">
+                    <div class="bg-cyan-50 p-4 border-b border-cyan-100">
+                        <h3 class="text-lg font-bold text-cyan-800">3. CĐ Mount Perry</h3>
+                        <p class="text-xs text-cyan-600">Học 1 năm - Làm 39 năm</p>
+                    </div>
+                    <div class="p-4 space-y-4 flex-1">
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-400 uppercase mb-2">Công Thức Chi Tiết</h4>
+                            <div class="bg-gray-50 p-3 rounded text-sm space-y-3 border border-gray-100">
+                                <div>
+                                    <span class="block text-gray-500 text-xs">Lương ròng (sau học):</span>
+                                    <code class="text-blue-800 font-bold">92,000 × (1 - 29%) = $65,320</code>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-500 text-xs">Tổng Chi phí (1 năm):</span>
+                                    <div class="text-gray-700 text-xs mt-1">
+                                        85k (Học phí) + 4.5k (Sách) + 3k (BH) + 2k (Ăn ở)
+                                    </div>
+                                    <code class="text-red-600 font-bold">= $94,500</code>
+								<div>
+                                    <span class="flex justify-between text-orange-700 font-semibold border-t border-orange-100 mt-1 pt-1">
+                                            <span>(=) Tổng PV CP Học:</span>
+                                            <span class="font-mono">$94,500</span>
+                                </div>
+                                </div>
+                                
+                                <!-- Opportunity Cost Detail Block -->
+                                <div>
+                                    <span class="block text-gray-500 text-xs">Chi phí cơ hội (1 năm):</span>
+                                    <div class="text-xs italic text-gray-400 mb-1">(Lương Dewey and Louis bị mất)</div>
+                                    
+                                    <div class="pl-2 border-l-2 border-orange-200 py-1">
+                                        <div class="flex justify-between text-[10px] text-gray-500">
+                                            <span>Năm 1 (Mất $48,100):</span>
+                                            <span>PV = $45,164</span>
+                                        </div>
+                                        <div class="flex justify-between text-orange-700 font-semibold border-t border-orange-100 mt-1 pt-1">
+                                            <span>(=) Tổng PV CP Cơ hội:</span>
+                                            <span class="font-mono">$45,164</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Added Breakdown Section with Bonus Detail -->
+                                <div class="mt-2 pt-2 border-t border-gray-200">
+                                    <span class="block text-gray-500 text-xs font-bold uppercase mb-1">Quy đổi Thu Nhập về t=0:</span>
+                                    <div class="text-xs space-y-1 bg-cyan-50 p-2 rounded border border-cyan-100">
+                                        <div class="flex justify-between">
+                                            <span>PV Lương tại t=1:</span>
+                                            <span class="font-mono text-gray-600">$1,462,896</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>&darr; Chiết khấu (/(1.065)¹):</span>
+                                            <span class="font-mono font-semibold text-cyan-700">$1,373,611</span>
+                                        </div>
+                                        
+                                        <!-- Bonus Detail Block -->
+                                        <div class="my-1 pl-2 border-l-2 border-green-200 py-1">
+                                            <div class="flex justify-between text-[10px] text-gray-500">
+                                                <span>Bonus Gộp (t=1):</span>
+                                                <span>$18,000</span>
+                                            </div>
+                                            <div class="flex justify-between text-[10px] text-gray-500 mb-1">
+                                                <span>Sau thuế (29%):</span>
+                                                <span>= $12,780</span>
+                                            </div>
+                                            <div class="flex justify-between text-green-700 font-semibold">
+                                                <span>(+) PV Bonus (về t=0):</span>
+                                                <span class="font-mono">+$12,000</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex justify-between border-t border-cyan-200 pt-1 font-bold">
+                                            <span>= Tổng PV Thu nhập:</span>
+                                            <span class="font-mono text-cyan-800">$1,385,611</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="border-dashed">
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-400 uppercase mb-1">Tổng Hợp NPV</h4>
+                            <div class="text-sm bg-gray-50 p-2 rounded border border-gray-100 mb-2 space-y-1">
+                                <div class="flex justify-between text-green-600">
+                                    <span>(+) PV Thu Nhập:</span>
+                                    <span class="font-mono">$1,385,611</span>
+                                </div>
+                                <div class="flex justify-between text-red-500">
+                                    <span>(-) PV Chi Phí:</span>
+                                    <span class="font-mono">($94,500)</span>
+                                </div>
+                                <div class="flex justify-between text-orange-500">
+                                    <span>(-) CP Cơ Hội:</span>
+                                    <span class="font-mono">($45,164)</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center bg-cyan-100 p-2 rounded">
+                                <span class="font-bold text-gray-800">Tổng NPV:</span>
+                                <span class="font-bold text-blue-700 text-lg">$1,245,947.38</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Main Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- NPV Ranking Chart -->
+            <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">Xếp Hạng NPV Tổng Thể</h2>
+                        <p class="text-sm text-gray-500">Giá trị ròng tích lũy sau 40 năm (đã chiết khấu)</p>
+                    </div>
+                    <div class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">Tốt nhất: Wilton</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="npvBarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Components Chart -->
+            <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+                <h2 class="text-xl font-bold text-gray-900 mb-4">Cấu Thành Dòng Tiền</h2>
+                <p class="text-sm text-gray-500 mb-4">So sánh Thu nhập (Dương) với Chi phí & Chi phí cơ hội (Âm).</p>
+                <div class="chart-container">
+                    <canvas id="componentBarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Salary Drivers -->
+            <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 lg:col-span-2">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">Động Lực Tài Chính Chính</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase mb-2 text-center">Lương Ròng Khởi Điểm</h3>
+                        <div class="chart-container h-64">
+                            <canvas id="salaryBarChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase mb-2 text-center">Tốc Độ Tăng Trưởng (%)</h3>
+                        <div class="chart-container h-64">
+                            <canvas id="growthBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conclusion Section (New) -->
+        <div class="bg-gradient-to-r from-slate-800 to-slate-900 rounded-2xl shadow-xl p-8 text-white border border-slate-700 relative overflow-hidden">
+            <!-- Decoration Blob -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full opacity-10 blur-3xl -mr-16 -mt-16"></div>
+            
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-3 bg-yellow-500 rounded-lg shadow-lg">
+                        <span class="material-icons text-white text-2xl">emoji_events</span>
+                    </div>
+                    <h2 class="text-3xl font-bold">Kết Luận</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2 space-y-4">
+                        <p class="text-lg text-slate-300 leading-relaxed">
+                            Dựa trên phân tích tài chính toàn diện trong giai đoạn 40 năm, <span class="font-bold text-white">Đại học Wilton</span> là lựa chọn đầu tư tối ưu nhất.
+                        </p>
+                        <ul class="space-y-3 text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <span class="material-icons text-green-400 text-sm mt-1">check_circle</span>
+                                <span>Mang lại <strong>NPV cao nhất</strong> (1.36 triệu USD), vượt trội hơn so với CĐ Mount Perry (1.25 triệu USD) và công việc hiện tại (1.01 triệu USD).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="material-icons text-green-400 text-sm mt-1">check_circle</span>
+                                <span>Mặc dù tốn 2 năm chi phí cơ hội, nhưng <strong>mức lương khởi điểm cao ($75.9k)</strong> và <strong>tốc độ tăng trưởng vượt trội (4%)</strong> là đòn bẩy tài chính mạnh mẽ nhất trong dài hạn.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="material-icons text-blue-400 text-sm mt-1">info</span>
+                                <span>Wilton mang lại lợi thế cạnh tranh tài chính cao hơn Mount Perry khoảng <strong>117,466 USD</strong>.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white/10 rounded-xl p-6 backdrop-blur-sm border border-white/10 flex flex-col justify-center items-center text-center transform hover:scale-105 transition duration-300">
+                        <div class="text-sm text-slate-400 uppercase tracking-wider mb-2">Lựa Chọn Tối Ưu</div>
+                        <div class="text-3xl font-bold text-yellow-400 mb-1">Đại Học Wilton</div>
+                        <div class="text-sm text-slate-300 mb-4">NPV: $1,363,414.34</div>
+                        <div class="px-4 py-2 bg-green-600 rounded-full text-xs font-bold text-white shadow-lg animate-pulse">
+                            KHUYẾN NGHỊ CHỌN
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-12 py-8 bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>Financial NPV Analysis Tool.</p>
+        </div>
+    </footer>
+
+    <script>
+        'use strict';
+
+        // --- Configuration & Data ---
+        const COLORS = {
+            WILTON: '#0077B6',
+            PERRY: '#00B4D8',
+            SQ: '#FFD166',
+            COST: '#FF6B6B',
+            OC: '#FFA500',
+            INCOME: '#06D6A0',
+            TEXT: '#374151'
+        };
+
+        // Initial Data State
+        let scenarios = [
+            { 
+                name: 'Đại học Wilton', 
+                npv: 1363414.34, 
+                income: 1603498.14, 
+                cost: -151239.44, 
+                oc: -88844.37,
+                salary: 75900,
+                growth: 4
+            },
+            { 
+                name: 'CĐ Mount Perry', 
+                npv: 1245947.38, 
+                income: 1385611.71, 
+                cost: -94500, 
+                oc: -45164.32,
+                salary: 65320,
+                growth: 3.5
+            },
+            { 
+                name: 'Giữ công việc (Dewey and Louis)', 
+                npv: 1013233.78, 
+                income: 1013233.78, 
+                cost: 0, 
+                oc: 0,
+                salary: 48100,
+                growth: 3
+            }
+        ];
+
+        // --- Chart Instances ---
+        let npvChart, componentChart, salaryChart, growthChart;
+
+        Chart.defaults.color = COLORS.TEXT;
+        Chart.defaults.font.family = 'Inter';
+
+        // --- Helper Functions ---
+        function wrapLabels(label, maxWidth = 16) {
+            if (typeof label !== 'string' || label.length <= maxWidth) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxWidth) {
+                    if (currentLine) lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine) lines.push(currentLine);
+            return lines;
+        }
+
+        const globalTooltipCallback = {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                return Array.isArray(label) ? label.join(' ') : label;
+            }
+        };
+
+        const commonOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                tooltip: {
+                    callbacks: globalTooltipCallback,
+                    backgroundColor: '#1F2937',
+                    padding: 12,
+                    cornerRadius: 8,
+                    displayColors: true
+                },
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: '#F3F4F6' } },
+                x: { grid: { display: false } }
+            }
+        };
+
+        // --- Chart Initialization ---
+        function initCharts() {
+            // 1. NPV Chart
+            const npvCtx = document.getElementById('npvBarChart').getContext('2d');
+            npvChart = new Chart(npvCtx, {
+                type: 'bar',
+                data: {
+                    labels: scenarios.map(s => wrapLabels(s.name)),
+                    datasets: [{
+                        data: scenarios.map(s => s.npv),
+                        backgroundColor: scenarios.map(s => s.name === 'Giữ công việc (SQ)' ? COLORS.SQ : (s.name.includes('Wilton') ? COLORS.WILTON : COLORS.PERRY)),
+                        borderRadius: 6,
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    scales: {
+                        ...commonOptions.scales,
+                        y: {
+                            ...commonOptions.scales.y,
+                            ticks: { callback: v => '$' + (v / 1000000).toFixed(2) + 'M' }
+                        }
+                    }
+                }
+            });
+
+            // 2. Component Chart
+            const compCtx = document.getElementById('componentBarChart').getContext('2d');
+            componentChart = new Chart(compCtx, {
+                type: 'bar',
+                data: {
+                    labels: scenarios.map(s => wrapLabels(s.name)),
+                    datasets: [
+                        { label: 'Thu nhập', data: scenarios.map(s => s.income), backgroundColor: COLORS.INCOME, borderRadius: 4 },
+                        { label: 'Chi phí', data: scenarios.map(s => s.cost), backgroundColor: COLORS.COST, borderRadius: 4 },
+                        { label: 'Chi phí cơ hội', data: scenarios.map(s => s.oc), backgroundColor: COLORS.OC, borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    ...commonOptions,
+                    scales: {
+                        x: { stacked: false },
+                        y: { 
+                            stacked: false,
+                            ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'K' }
+                        }
+                    },
+                    plugins: { ...commonOptions.plugins, legend: { display: true, position: 'bottom' } }
+                }
+            });
+
+            // 3. Salary Chart
+            const salCtx = document.getElementById('salaryBarChart').getContext('2d');
+            salaryChart = new Chart(salCtx, {
+                type: 'bar',
+                data: {
+                    labels: scenarios.map(s => wrapLabels(s.name)),
+                    datasets: [{
+                        data: scenarios.map(s => s.salary),
+                        backgroundColor: scenarios.map(s => s.name === 'Giữ công việc (SQ)' ? COLORS.SQ : (s.name.includes('Wilton') ? COLORS.WILTON : COLORS.PERRY)),
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'K' } }
+                    }
+                }
+            });
+
+            // 4. Growth Chart
+            const growCtx = document.getElementById('growthBarChart').getContext('2d');
+            growthChart = new Chart(growCtx, {
+                type: 'bar',
+                data: {
+                    labels: scenarios.map(s => wrapLabels(s.name)),
+                    datasets: [{
+                        data: scenarios.map(s => s.growth),
+                        backgroundColor: scenarios.map(s => s.name === 'Giữ công việc (SQ)' ? COLORS.SQ : (s.name.includes('Wilton') ? COLORS.WILTON : COLORS.PERRY)),
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { ticks: { callback: v => v + '%' } }
+                    }
+                }
+            });
+        }
+
+        // Init on Load
+        window.addEventListener('DOMContentLoaded', initCharts);
+
+    </script>
+</body>
+</html>
